@@ -18,21 +18,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.enriquediaz.appfitness.R
-import java.text.SimpleDateFormat
 import java.util.Calendar
-import java.util.Locale
 
 @Composable
 fun ProfileScreen(
     nom: String,
     email: String,
-    dataNaixement: String,
+    dataNaixement: Long,
     genere: String,
     alcada: Int,
     pes: Double,
@@ -172,12 +169,14 @@ fun ProfileScreen(
     }
 }
 
-fun calcularEdad(dataNaixement: String): Int {
+fun calcularEdad(dataNaixement: Long): Int {
     return try {
-        val sdf = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
-        val fechaNac = sdf.parse(dataNaixement) ?: return 0
+        if (dataNaixement <= 0L) return 0
 
-        val calNac = Calendar.getInstance().apply { time = fechaNac }
+        // Si la fecha está en segundos (ej. timestamp UNIX < 100.000.000.000L), la convertimos a milisegundos
+        val millis = if (dataNaixement < 100_000_000_000L) dataNaixement * 1000L else dataNaixement
+
+        val calNac = Calendar.getInstance().apply { timeInMillis = millis }
         val calHoy = Calendar.getInstance()
 
         var edat = calHoy.get(Calendar.YEAR) - calNac.get(Calendar.YEAR)

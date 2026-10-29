@@ -32,7 +32,7 @@ import com.enriquediaz.appfitness.ui.components.MenuDesplegable
 fun EditProfileScreen(
     nom: String,
     email: String,
-    dataNaixement: String,
+    dataNaixement: Long,
     genere: String,
     alcada: Int,
     pes: Double,
