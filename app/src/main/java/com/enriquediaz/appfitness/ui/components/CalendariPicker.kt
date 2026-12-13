@@ -1,6 +1,5 @@
 package com.enriquediaz.appfitness.ui.components
 
-import androidx.compose.runtime.Composable
 import androidx.compose.material3.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DateRange
@@ -86,7 +85,7 @@ fun CalendariPicker (
 }
 
 // Funció auxiliar per mostrar la data
-private fun formatDate(millis: Long): String {
+fun formatDate(millis: Long): String {
 
     val formatter = SimpleDateFormat(
         "dd/MM/yyyy",
