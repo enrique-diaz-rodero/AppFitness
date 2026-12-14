@@ -40,6 +40,7 @@ dependencies {
     implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
     implementation("com.google.firebase:firebase-auth")
 
+    
     // Retrofit: peticions HTTP
     implementation("com.squareup.retrofit2:retrofit:2.11.0")
 

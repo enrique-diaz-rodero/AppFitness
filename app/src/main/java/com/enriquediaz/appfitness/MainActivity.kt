@@ -1,16 +1,9 @@
 package com.enriquediaz.appfitness
 
-import android.app.Activity
-import android.content.ContentValues.TAG
+import android.annotation.SuppressLint
 import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
-import com.google.firebase.auth.EmailAuthProvider
-import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.auth.FirebaseUser
-import com.google.firebase.auth.auth
-import com.google.firebase.Firebase
-import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -18,6 +11,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.DirectionsRun
 import androidx.compose.material.icons.filled.EditCalendar
 import androidx.compose.material.icons.filled.FitnessCenter
 import androidx.compose.material.icons.filled.MonitorWeight
@@ -35,24 +29,24 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
-import com.enriquediaz.appfitness.ui.screen.WeightTrackingScreen
-import com.enriquediaz.appfitness.ui.theme.AppFitnessTheme
+import com.google.firebase.auth.FirebaseAuth
 import com.enriquediaz.appfitness.ui.screen.EditProfileScreen
 import com.enriquediaz.appfitness.ui.screen.ExerciseScreen
-import com.enriquediaz.appfitness.ui.screen.ExerciseScreenPreview
 import com.enriquediaz.appfitness.ui.screen.ProfileScreen
 import com.enriquediaz.appfitness.ui.screen.RoutineScreen
-//import com.enriquediaz.appfitness.ui.screen.RutineScreen
 import com.enriquediaz.appfitness.ui.screen.WeightTrackingScreen
 import com.enriquediaz.appfitness.ui.theme.AppFitnessTheme
+import com.enriquediaz.appfitness.vm.ExerciseViewModel
 
 class MainActivity : ComponentActivity() {
     private lateinit var auth: FirebaseAuth
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        auth = Firebase.auth
+        val TAG = "MainActivity"
 
+
+        auth = FirebaseAuth.getInstance()
         auth.signInAnonymously()
             .addOnCompleteListener(this) { task ->
                 if (task.isSuccessful) {
@@ -82,12 +76,11 @@ class MainActivity : ComponentActivity() {
 enum class Screen(val label: String, val icon: ImageVector) {
     PROFILE("Perfil", Icons.Default.Person),
     WEIGHT_TRACKING("Pes", Icons.Default.MonitorWeight),
-
     EXERCISE("Exercicis", Icons.Default.FitnessCenter),
-
     ROUTINE("Rutina", Icons.Default.EditCalendar)
 }
 
+@SuppressLint("ViewModelConstructorInComposable")
 @Composable
 fun FitnessApp() {
     var currentScreen by remember { mutableStateOf(Screen.PROFILE) }
