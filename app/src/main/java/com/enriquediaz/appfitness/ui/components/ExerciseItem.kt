@@ -21,11 +21,13 @@ import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.enriquediaz.appfitness.R
 import com.enriquediaz.appfitness.model.Exercise
+import androidx.compose.ui.platform.LocalLocale
 import java.util.Locale
 import java.util.Locale.getDefault
 
 @Composable
 fun ExerciseItem(exercise: Exercise) {
+    val locale = LocalLocale.current.platformLocale
     Card(Modifier
         .fillMaxWidth()
         .padding(horizontal = 16.dp, vertical = 4.dp)) {
